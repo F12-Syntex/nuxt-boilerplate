@@ -1,4 +1,3 @@
-<!-- File: app.vue -->
 <script setup lang="ts">
 const { toast, message, color, showToast } = useToast()
 
@@ -33,21 +32,18 @@ useSeoMeta({})
 
 <template>
   <NuxtLayout>
-    <v-snackbar 
-      v-model="toast" 
-      :color="color" 
-      :timeout="5000" 
-      location="top right"
-      rounded="lg"
-      elevation="8"
-    >
-      <div class="d-flex align-center gap-3">
-        <v-icon v-if="color === 'success'">mdi-check-circle</v-icon>
-        <v-icon v-else-if="color === 'error'">mdi-alert-circle</v-icon>
-        <v-icon v-else>mdi-information</v-icon>
+    <div v-if="toast" class="toast toast-top toast-end z-50">
+      <div :class="`alert ${color === 'success' ? 'alert-success' : color === 'error' ? 'alert-error' : 'alert-info'}`">
+        <IconCheckCircle v-if="color === 'success'" />
+        <IconAlertCircle v-else-if="color === 'error'" />
+        <IconInformationOutline v-else />
         <span>{{ message }}</span>
       </div>
-    </v-snackbar>
+    </div>
     <NuxtPage />
   </NuxtLayout>
 </template>
+
+<script lang="ts">
+import { IconCheckCircle, IconAlertCircle, IconInformationOutline } from '@iconify-prerendered/vue-mdi'
+</script>

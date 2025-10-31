@@ -22,13 +22,12 @@
     "typescript": "^5.3.3"
   },
   "dependencies": {
+    "@iconify-prerendered/vue-mdi": "^0.28.1737398331",
     "@mdi/font": "^7.4.47",
     "@pinia/nuxt": "^0.5.1",
     "@types/lodash.debounce": "^4.0.9",
     "bcrypt": "^5.1.1",
-    "pinia": "^2.1.7",
-    "vite-plugin-vuetify": "^2.0.1",
-    "vuetify": "^3.4.9"
+    "pinia": "^2.1.7"
   },
   "overrides": {
     "vue": "latest"

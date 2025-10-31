@@ -1,9 +1,8 @@
-import vuetify from "vite-plugin-vuetify"
 import { RouteRules } from "./config/RouteRules"
 
 export default defineNuxtConfig({
   ssr: true,
-  css: ["~/assets/css/main.css", "vuetify/styles"],
+  css: ["~/assets/css/main.css"],
   postcss: {
     plugins: {
       tailwindcss: {},
@@ -12,22 +11,9 @@ export default defineNuxtConfig({
   },
   modules: [
     async (options, nuxt) => {
-      nuxt.hooks.hook("vite:extendConfig", (config) =>
-        // @ts-ignore
-        config.plugins.push(
-          vuetify({
-            autoImport: true,
-          })
-        )
-      )
     },
     "@pinia/nuxt",
   ],
-
-  build: { transpile: ["vuetify"] },
-  vite: {
-    ssr: { noExternal: ["vuetify"] },
-  },
 
   routeRules: RouteRules,
 
